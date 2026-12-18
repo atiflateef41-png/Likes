@@ -1,0 +1,33 @@
+name: Extract ZIP File
+
+on:
+  workflow_dispatch:
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Unzip OB56-LIKE-API-SRC-zexxyh4x.zip
+        run: |
+          if [ -f "OB56-LIKE-API-SRC-zexxyh4x.zip" ]; then
+            unzip -o OB56-LIKE-API-SRC-zexxyh4x.zip -d OB56-LIKE-API-SRC-zexxyh4x/
+            rm OB56-LIKE-API-SRC-zexxyh4x.zip
+          else
+            echo "OB56-LIKE-API-SRC-zexxyh4x.zip not found in the root directory!"
+            exit 1
+          fi
+
+      - name: Commit and Push Extracted Files
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@github.com"
+          git add .
+          git commit -m "Extracted OB56-LIKE-API-SRC-zexxyh4x.zip contents" || echo "No changes to commit"
+          git push
+          
